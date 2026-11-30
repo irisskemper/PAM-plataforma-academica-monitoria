@@ -15,7 +15,7 @@ setTimeout(() => {
 const DOMINIO_DO_PERFIL = {
   aluno: "@discente.ifpe.edu.br",
   monitor: "@discente.ifpe.edu.br",
-  professor: "@docente.ifpe.edu.br",
+  professor: "@garanhuns.ifpe.edu.br",
 };
 
 const DOMINIOS_INSTITUCIONAIS = [
