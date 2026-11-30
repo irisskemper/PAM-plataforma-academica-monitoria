@@ -143,8 +143,8 @@ function confirmarAdicaoMaterial() {
     '    <img src="images/code-icon.png" alt="" class="material-card__icone" />' +
     "  </div>" +
     '  <div class="material-card__info-topo">' +
-    '    <p class="material-card__disciplina">Nova disciplina</p>' +
-    '    <p class="material-card__monitor">Monitor 1</p>' +
+    '    <p class="material-card__disciplina">Algoritmos</p>' +
+    '    <p class="material-card__monitor">Eduardo Wanderley</p>' +
     "  </div>" +
     '  <button class="material-card__lixeira" aria-label="Apagar material" onclick="abrirModalExcluir(this)">' +
     '    <img src="images/delete-icon.png" alt="" class="material-card__lixeira-icone" />' +
