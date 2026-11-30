@@ -145,6 +145,10 @@ body {
   font-size: 12px;
   font-family: inherit;
 }
+.input-field input::placeholder {
+  color: #2a3d242e;
+  opacity: 1;
+}
 
 .input-field.invalido {
   box-shadow: 0 4px 8px rgb(192 57 43 / 0.3);

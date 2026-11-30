@@ -109,6 +109,11 @@ body {
   font-family: inherit;
 }
 
+.input-field input::placeholder {
+  color: #2a3d242e;
+  opacity: 1;
+}
+
 /* caixinha em foco (o input em si não tem contorno) */
 .input-field:focus-within {
   box-shadow:

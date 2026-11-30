@@ -56,10 +56,27 @@ body {
   flex-direction: column;
   gap: 18px;
   overflow-y: auto;
-  scrollbar-width: none;
+  scrollbar-width: thin;
+  scrollbar-color: #93a267 #e7eadf;
+  scrollbar-gutter: stable;
   /* padding-bottom garante que o último item não fique colado na borda */
   padding: 4px 50px 4px 50px;
   min-height: 0;
+}
+
+.card-scroll-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.card-scroll-body::-webkit-scrollbar-track {
+  background: #e7eadf;
+  border-radius: 8px;
+}
+
+.card-scroll-body::-webkit-scrollbar-thumb {
+  background: #93a267;
+  border: 2px solid #e7eadf;
+  border-radius: 8px;
 }
 .cadastro-title {
   font-size: 36px;
@@ -112,6 +129,10 @@ body {
   padding: 4px 0;
   font-size: 12px;
   font-family: inherit;
+}
+.input-field input::placeholder {
+  color: #2a3d242e;
+  opacity: 1;
 }
 /* input quando fica inválido  */
 .input-field.invalido {
