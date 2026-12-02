@@ -66,7 +66,21 @@ document.addEventListener("DOMContentLoaded", function () {
   // confirmação antes de "enviar" de fato.
   inputArquivo.addEventListener("change", function () {
     if (this.files && this.files.length > 0) {
-      arquivoParaAdicionar = this.files[0].name;
+      var arquivo = this.files[0];
+      var tipoArquivo = obterTipoArquivo(arquivo.name);
+      var tiposPermitidos = [
+        "pdf", "docx", "png", "jpg", "doc", "txt", "xls", "xlsx",
+        "ppt", "pptx", "jpeg", "gif", "webp", "svg", "mp3", "mp4",
+        "zip", "rar", "html", "css", "js", "php"
+      ];
+
+      if (tiposPermitidos.indexOf(tipoArquivo.toLowerCase()) === -1) {
+        mostrarToast("Tipo de arquivo não permitido.");
+        this.value = "";
+        return;
+      }
+
+      arquivoParaAdicionar = arquivo.name;
       document.getElementById("textoConfirmarMaterial").textContent =
         "Deseja adicionar " + arquivoParaAdicionar + "?";
       document.getElementById("modalAdicionarMaterial").classList.add("aberto");
@@ -115,6 +129,11 @@ function confirmarExclusao() {
 // ADIÇÃO DE MATERIAL
 // ─────────────────────────────────────────────────────────────
 
+function obterTipoArquivo(nomeArquivo) {
+  var partes = nomeArquivo.split(".");
+  return partes.length > 1 ? partes.pop() : "";
+}
+
 function fecharModalAdicionarMaterial() {
   document.getElementById("modalAdicionarMaterial").classList.remove("aberto");
   // limpa o input pra permitir escolher o mesmo arquivo de novo depois
@@ -133,6 +152,7 @@ function confirmarAdicaoMaterial() {
   }
 
   var grid = document.getElementById("materiaisGrid");
+  var tipoArquivo = obterTipoArquivo(arquivoParaAdicionar).toUpperCase();
 
   var card = document.createElement("article");
   card.className = "material-card";
@@ -156,7 +176,9 @@ function confirmarAdicaoMaterial() {
     '    <p class="arquivo-item__nome">' +
     escaparHtml(arquivoParaAdicionar) +
     "</p>" +
-    '    <p class="arquivo-item__tipo">PDF</p>' +
+    '    <p class="arquivo-item__tipo">' +
+    escaparHtml(tipoArquivo) +
+    "</p>" +
     "  </div>" +
     "</div>" +
     '<span class="status-badge status-badge--pendente">Pendente</span>' +
