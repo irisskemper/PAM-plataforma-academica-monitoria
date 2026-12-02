@@ -168,7 +168,7 @@ function fazerCadastro() {
     setErro("field-matricula", "erro-matricula", false);
   }
 
-  const dominios = ["@discente.ifpe.edu.br", "@docente.ifpe.edu.br"];
+  const dominios = ["@discente.ifpe.edu.br", "@garanhuns.ifpe.edu.br"];
   const emailValido = dominios.some((d) => email.endsWith(d));
   if (!emailValido) {
     setErro("field-email", "erro-email", true);
